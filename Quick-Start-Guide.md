@@ -10,6 +10,7 @@
 
 ### Existing (fork or try yourself)
 [https://github.com/damontgomery/well](https://github.com/damontgomery/well) (Reservoir, BLT, Drupal VM)
+
 [https://github.com/ba66e77/mrpink](https://github.com/ba66e77/mrpink) (Reservoir, BLT, Drupal VM)
 
 ### Create your own
@@ -49,7 +50,7 @@ Create a new user and assign that use to the role you created before. We will us
 
 # Testing the system with Postman
 Postman is a free tool for testing requests and responses. You can download it from the Google Chrome store.
-This should get you started. For more information, please see the list of guides.
+This should get you started. For more information, please see the list of guides, [https://github.com/acquia/reservoir/wiki/Guides-and-Resources](https://github.com/acquia/reservoir/wiki/Guides-and-Resources).
 
 ## Authentication
 
