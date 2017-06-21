@@ -70,7 +70,7 @@ username: (Drupal user)
 password: (Drupal user's password)
 ```
 
-[Placeholder for image]
+![https://www.damontgomery.com/ih/Postman-request-token.jpg](https://www.damontgomery.com/ih/Postman-request-token.jpg)
 
 When you Send the request, you will get back an access token.
 
@@ -91,7 +91,7 @@ Content-Type: application/vnd.api+json
 Authorization: Bearer (insert your access_token from the token request before)
 ```
 
-[Placeholder for image]
+![https://www.damontgomery.com/ih/Postman-request-headers.jpg](https://www.damontgomery.com/ih/Postman-request-headers.jpg)
 
 In the body of the request, you can provide a JSON formatted data object with your new article.
 
