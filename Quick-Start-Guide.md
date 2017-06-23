@@ -50,8 +50,14 @@ openssl rsa -in private.key -pubout > public.key
 
 You will need to visit `/admin/config/people/simple_oauth` to set your keys.
 ```
-public key: ../oauth/public.key
-private key: ../oauth/private.key
+# The paths provided must be full paths.
+# The following example uses defaults from Drupal VM as seen with Well.
+public key: /var/www/[site]/oauth/public.key
+private key: /var/www/[site]/oauth/private.key
+
+# Example
+public key: /var/www/well/oauth/public.key
+private key: /var/www/well/oauth/private.key
 ```
 
 While you are here, you might want to increase the expiration time to 1 hour for the access token. `3600` seconds is 1 hour.
