@@ -168,3 +168,58 @@ Update (PATCH) request body
   }
 }
 ```
+# Getting ready for decoupled frontend development
+
+## Configure CORS settings
+
+Drupal core supports a system for configuring CORS settings. These are necessary if your browser based application will be running with a different origin than the Reservoir site.
+
+You can find the settings in `sites/default/default.services.yml` under CORS
+```
+parameters:
+   # Configure Cross-Site HTTP requests (CORS).
+   # Read https://developer.mozilla.org/en-US/docs/Web/HTTP/Access_control_CORS
+   # for more information about the topic in general.
+   # Note: By default the configuration is disabled.
+  cors.config:
+    enabled: false
+    # Specify allowed headers, like 'x-allowed-header'.
+    allowedHeaders: []
+    # Specify allowed request methods, specify ['*'] to allow all possible ones.
+    allowedMethods: []
+    # Configure requests allowed from specific origins.
+    allowedOrigins: ['*']
+    # Sets the Access-Control-Expose-Headers header.
+    exposedHeaders: false
+    # Sets the Access-Control-Max-Age header.
+    maxAge: false
+    # Sets the Access-Control-Allow-Credentials header.
+    supportsCredentials: false
+```
+
+In Drupal 8, you can override these settings in two ways.
+
+### Configure the site on all environments
+
+Edit `sites/default/services.yml` and update the values for CORS. You will want to enable the system and then provide your own parameters.
+
+Example
+```
+parameters:
+  cors.config:
+    enabled: true
+    # Allow 'Content-Type' and 'Authorization' headers.
+    allowedHeaders: ['content-type', 'authorization']
+    # Allow GET, POST, PATCH, DELETE, OPTIONS, etc..
+    allowedMethods: ['*']
+    # Allow access from a local web server running on port 3000.
+    allowedOrigins: ['http://localhost:3000']
+```
+
+Rebuild the cache to rebuild the system, example: `drush cr`
+
+### Configure the site on just your local setup
+
+Edit `sites/default/development.services.yml` and add the values for CORS. See the example above.
+
+Rebuild the cache to rebuild the system, example: `drush cr`
