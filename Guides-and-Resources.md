@@ -6,5 +6,8 @@ https://dev.acquia.com/blog/introducing-reservoir-a-distribution-for-decoupling-
 # Guides
 
 ## JSON API
+Drupal module documentation
+[https://www.drupal.org/docs/8/modules/json-api/json-api](https://www.drupal.org/docs/8/modules/json-api/json-api)
+
 Video series on JSON API
 [https://www.youtube.com/playlist?list=PLZOQ_ZMpYrZsyO-3IstImK1okrpfAjuMZ](https://www.youtube.com/playlist?list=PLZOQ_ZMpYrZsyO-3IstImK1okrpfAjuMZ)
