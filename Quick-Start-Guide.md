@@ -19,11 +19,42 @@
 # Installation notes
 
 ## Setting up OAuth keys
-Web based installation
-If you use the web based installation, the installer will walk you through creating keys.
+The web based installer will create temporary keys, but it's likely your system will delete these. To be safe, you can create your own keys.
 
-## Drush based installation
-If you use drush, you will need to visit `/admin/config/people/simple_oauth` to create your keys.
+Let's assume your project is within `/docroot` like,
+```
+.git
+.gitignore
+docroot
+docroot/core
+docroot/modules
+docs
+...
+```
+
+Follow this process to create and configure your own keys. This is based on the README in the `simple_oauth` module used by Reservoir.
+
+```
+# Create a folder for your keys.
+mkdir oath
+
+# Open that folder.
+cd oath
+
+# Create your private key.
+openssl genrsa -out private.key 2048
+
+# Create your public key.
+openssl rsa -in private.key -pubout > public.key
+```
+
+You will need to visit `/admin/config/people/simple_oauth` to set your keys.
+```
+public key: ../oauth/public.key
+private key: ../oauth/private.key
+```
+
+While you are here, you might want to increase the expiration time to 1 hour for the access token. `3600` seconds is 1 hour.
 
 # Setting up roles and clients
 When accessing the site from outside Drupal, a user accesses the API using a client. That client has a defined scope of permissions which defines what they can view and modify.
