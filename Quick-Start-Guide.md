@@ -36,10 +36,10 @@ Follow this process to create and configure your own keys. This is based on the 
 
 ```
 # Create a folder for your keys.
-mkdir oath
+mkdir oauth
 
 # Open that folder.
-cd oath
+cd oauth
 
 # Create your private key.
 openssl genrsa -out private.key 2048
